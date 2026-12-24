@@ -1,0 +1,17 @@
+project_id = "porto"
+
+[api]
+port = 55321
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 17
+
+[auth]
+site_url = "http://localhost:3000"
+enable_signup = false
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false

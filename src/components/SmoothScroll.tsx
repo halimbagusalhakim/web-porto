@@ -5,6 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { arrived } from "@/lib/navigation";
+import { setLenis } from "@/lib/scroll";
 import "lenis/dist/lenis.css";
 
 export function SmoothScroll() {
@@ -25,23 +27,31 @@ export function SmoothScroll() {
         return false;
       },
     });
+    setLenis(lenis);
     const tick = (t: number) => lenis.raf(t * 1000);
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
     settle.current = () => {
       locked = performance.now() + 450;
+      // Tinggi halamannya baru berubah. Tanpa ini posisinya dibatasi tinggi halaman sebelumnya.
+      lenis.resize();
       lenis.scrollTo(window.scrollY, { immediate: true, force: true });
     };
     return () => {
       settle.current = undefined;
+      setLenis(null);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
 
   // Scroll yang masih meluncur dihentikan saat pindah halaman, supaya halaman baru terbuka dari atas.
-  useLayoutEffect(() => settle.current?.(), [pathname]);
+  // Saat kembali, posisi lamanya dipulihkan dulu supaya card asalnya sudah ada di layar.
+  useLayoutEffect(() => {
+    arrived();
+    settle.current?.();
+  }, [pathname]);
 
   return null;
 }

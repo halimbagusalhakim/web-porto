@@ -21,6 +21,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         const cards = gsap.utils.toArray<HTMLElement>("li");
+        if (location.hash.startsWith("#project-")) revealed = true;
         if (revealed) {
           // Next menyimpan halaman lama, termasuk sisa gaya animasinya.
           gsap.set(cards, { clearProps: "all" });
@@ -81,7 +82,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <ul className="grid" ref={root}>
       {projects.map((p, i) => (
-        <li key={p.id}>
+        <li key={p.id} id={`project-${p.slug}`}>
           <Link className="card" href={`/projects/${p.slug}`} prefetch>
             <ViewTransition name={`cover-${p.slug}`} share="morph" default="none">
               <div className="card-cover">

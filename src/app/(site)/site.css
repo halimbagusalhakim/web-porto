@@ -74,6 +74,7 @@ main, .hero, .contact { position: relative; z-index: 2; }
 .projects { padding-block: clamp(90px, 18vh, 200px); }
 .projects > h2 { margin-bottom: clamp(34px, 6vh, 64px); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grid > li { scroll-margin-top: 110px; }
 .card { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--surface); border-radius: var(--r); }
 .card-cover { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
 .card .cover-media { transition: scale 1.3s var(--out); }

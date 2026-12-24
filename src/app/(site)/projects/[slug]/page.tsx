@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
+import { BackLink } from "@/components/BackLink";
 import { Cover } from "@/components/Cover";
 import { Gallery } from "@/components/Gallery";
 import { getProjects } from "@/lib/data";
@@ -39,7 +40,7 @@ async function Detail({ params }: Pick<Props, "params">) {
   return (
     <main className="detail">
       <header className="detail-head">
-        <Link className="detail-back" href="/#project">Back</Link>
+        <BackLink className="detail-back" slug={p.slug}>Back</BackLink>
         <h1><span>{p.title}</span></h1>
         <p className="detail-summary" data-quiet>{p.summary}</p>
         <ViewTransition name={`cover-${p.slug}`} share="morph" default="none">

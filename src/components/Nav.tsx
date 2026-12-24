@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { BackLink } from "./BackLink";
 
 const items = [
   ["home", "Home"],
@@ -32,6 +33,7 @@ export function Nav() {
     return () => removeEventListener("scroll", onScroll);
   }, [pathname]);
 
+  const slug = /^\/projects\/([^/]+)/.exec(pathname)?.[1];
   const current = pathname === "/" ? active : "project";
 
   // Pil hitam bergeser ke menu yang sedang aktif.
@@ -53,7 +55,9 @@ export function Nav() {
 
   return (
     <nav className="nav" aria-label="Main navigation" ref={nav}>
-      {items.map(([id, label]) => (
+      {items.map(([id, label]) => id === "project" && slug ? (
+        <BackLink key={id} slug={slug} aria-current="true">{label}</BackLink>
+      ) : (
         <Link key={id} href={id === "home" ? "/" : `/#${id}`} aria-current={current === id ? "true" : undefined}
           onClick={() => { if (id === "home" && pathname === "/") scrollTo({ top: 0, behavior: "smooth" }); }}>
           {label}

@@ -37,7 +37,7 @@ export function ProjectForm({ project }: { project: Project | null }) {
           <label>Ringkasan<textarea id="summary" name="summary" rows={2} maxLength={180} defaultValue={project?.summary} placeholder="Satu kalimat: ini apa dan buat siapa" /></label>
           <label>Cerita project<textarea id="description" name="description" rows={9} defaultValue={project?.description} placeholder="Masalahnya apa, lu bikin apa, hasilnya gimana. Kosongkan satu baris buat paragraf baru." /></label>
           <ImagePicker name="cover_url" label="Gambar utama" hint="Tanpa gambar, web pakai nama project besar" initial={project?.cover_url ? [project.cover_url] : []} onBusy={onBusy} />
-          <ImagePicker name="gallery" label="Galeri" hint="Bisa lebih dari satu. Video opsional, paling besar 50 MB" initial={project?.gallery ?? []} multiple video onBusy={onBusy} />
+          <ImagePicker name="gallery" label="Galeri" hint="Digeser setelah gambar utama. Video opsional, paling besar 50 MB" initial={project?.gallery ?? []} multiple video onBusy={onBusy} />
         </div>
 
         <aside className="fields">

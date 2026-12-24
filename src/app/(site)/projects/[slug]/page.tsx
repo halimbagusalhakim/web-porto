@@ -3,8 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { BackLink } from "@/components/BackLink";
-import { Cover } from "@/components/Cover";
-import { Gallery } from "@/components/Gallery";
+import { Showcase } from "@/components/Showcase";
 import { getProjects } from "@/lib/data";
 
 type Props = PageProps<"/projects/[slug]">;
@@ -44,7 +43,7 @@ async function Detail({ params }: Pick<Props, "params">) {
         <h1><span>{p.title}</span></h1>
         <p className="detail-summary" data-quiet>{p.summary}</p>
         <ViewTransition name={`cover-${p.slug}`} share="morph" default="none">
-          <div className="detail-cover"><Cover project={p} sizes="100vw" eager /></div>
+          <Showcase project={p} />
         </ViewTransition>
       </header>
 
@@ -64,8 +63,6 @@ async function Detail({ params }: Pick<Props, "params">) {
           )}
         </div>
       </div>
-
-      <Gallery title={p.title} items={p.gallery} />
 
       {next && (
         <Link className="detail-next" href={`/projects/${next.slug}`} prefetch>

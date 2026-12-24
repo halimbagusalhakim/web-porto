@@ -30,7 +30,7 @@ Semuanya dari browser. Kerjakan Supabase dulu, baru Vercel, karena web membaca i
 
 Masuk ke `/admin`. Perubahan langsung tampil tanpa deploy ulang.
 
-- **Project**: tambah, ubah, urutkan, sembunyikan, atau hapus. Galeri bisa berisi beberapa foto dan video. Video opsional, MP4 atau WebM, paling besar 50 MB. Sebaiknya pendek dan sudah dikompres.
+- **Project**: tambah, ubah, urutkan, sembunyikan, atau hapus. Isi Galeri bisa digeser di gambar utama project, boleh foto maupun video. Video opsional, MP4 atau WebM, paling besar 50 MB. Sebaiknya pendek dan sudah dikompres.
 - **Profil**: nama, foto diri, kalimat pembuka, About Me, keahlian, Education, Experience, Contact, dan link. Foto diri paling pas kalau latarnya sudah dihapus, karena kepalanya sedikit keluar dari bingkai warna.
 
 ## Jalan di komputer sendiri

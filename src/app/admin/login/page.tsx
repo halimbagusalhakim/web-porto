@@ -18,9 +18,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
           <p>Panel admin butuh database buat nyimpen project. Langkah lengkapnya ada di README, singkatnya:</p>
           <ol>
             <li>Bikin project di Supabase.</li>
-            <li>Jalankan isi file <code>supabase/migrations</code> di SQL Editor.</li>
-            <li>Salin <code>.env.example</code> jadi <code>.env.local</code>, isi URL dan publishable key.</li>
-            <li>Nyalakan ulang server.</li>
+            <li>Jalankan isi <code>supabase/migrations</code>, lalu <code>supabase/seed.sql</code>, di SQL Editor.</li>
+            <li>Tambah user lu di Authentication, lalu daftarkan sebagai admin.</li>
+            <li>Isi URL dan publishable key di Environment Variables Vercel, lalu deploy ulang.</li>
           </ol>
         </div>
       )}

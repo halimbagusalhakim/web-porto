@@ -26,6 +26,9 @@ export type Profile = {
   bio: string;
   skills: string[];
   email: string;
+  /** Kosong berarti memakai foto bawaan di public/img. */
+  photo_url: string | null;
+  contact_text: string;
   links: ProfileLink[];
   education: Entry[];
   experience: Entry[];

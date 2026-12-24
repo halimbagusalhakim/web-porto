@@ -109,7 +109,7 @@ export function Hero({ profile }: { profile: Profile }) {
         </div>
         <div className="hero-person">
           <div className="hero-shift">
-            <Image src="/img/foto.webp" alt={`Portrait of ${profile.name}`} width={768} height={985} preload sizes="(max-width: 800px) 72vw, 30vw" />
+            <Image src={profile.photo_url ?? "/img/foto.webp"} alt={`Portrait of ${profile.name}`} width={768} height={985} preload sizes="(max-width: 800px) 72vw, 30vw" />
           </div>
         </div>
       </div>

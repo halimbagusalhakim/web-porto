@@ -128,6 +128,8 @@ export async function saveProfile(form: FormData): Promise<FormState> {
   const name = text(form, "name");
   const email = text(form, "email");
   if (!name || name.length > 60) return { error: "Nama wajib diisi, maksimal 60 huruf." };
+  const photo_url = text(form, "photo_url") || null;
+  if (photo_url && !isOwnImage(photo_url)) return { error: "Foto diri bukan dari storage web ini." };
   if (email && !/^[^\s@?&]+@[^\s@?&]+$/.test(email)) return { error: "Email belum valid." };
 
   const labels = form.getAll("link_label").map((v) => String(v).trim());
@@ -139,12 +141,14 @@ export async function saveProfile(form: FormData): Promise<FormState> {
   const experience = entries(form, "experience");
   if ([...education, ...experience].some((e) => !e.title || !e.place)) return { error: "Tiap baris Education dan Experience butuh judul dan tempat." };
 
+  const { data: old } = await supabase.from("profile").select("photo_url").maybeSingle();
   const { error } = await supabase
     .from("profile")
-    .upsert({ id: 1, name, email, links, education, experience, headline: text(form, "headline"), bio: text(form, "bio"), skills: list(form, "skills") })
+    .upsert({ id: 1, name, email, links, education, experience, photo_url, contact_text: text(form, "contact_text"), headline: text(form, "headline"), bio: text(form, "bio"), skills: list(form, "skills") })
     .select("id")
     .single();
   if (error) return { error: `Gagal menyimpan: ${error.message}` };
+  if (old?.photo_url && old.photo_url !== photo_url) await removeImages(supabase, [old.photo_url]);
   updateTag("profile");
   return { ok: "Profil tersimpan." };
 }

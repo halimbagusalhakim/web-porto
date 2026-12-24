@@ -5,7 +5,7 @@ import { signIn } from "@/app/admin/actions";
 
 export function LoginForm({ denied }: { denied: boolean }) {
   const [state, action, pending] = useActionState(signIn, {});
-  const error = state.error ?? (denied ? "Akun itu belum terdaftar sebagai admin. Lihat langkah 4 di README." : null);
+  const error = state.error ?? (denied ? "Akun itu belum terdaftar sebagai admin. Lihat bagian Supabase di README." : null);
   return (
     <form action={action} className="login-form">
       <h1>Masuk admin</h1>

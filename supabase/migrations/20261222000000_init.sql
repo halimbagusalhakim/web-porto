@@ -67,6 +67,8 @@ create table public.profile (
   bio text not null default '',
   skills text[] not null default '{}',
   email text not null default '',
+  photo_url text,
+  contact_text text not null default '',
   links jsonb not null default '[]' check (jsonb_typeof(links) = 'array'),
   education jsonb not null default '[]' check (jsonb_typeof(education) = 'array'),
   experience jsonb not null default '[]' check (jsonb_typeof(experience) = 'array'),
@@ -118,8 +120,8 @@ create policy "admin updates profile" on public.profile
 
 -- Bucket publik: siapa pun bisa melihat gambar, hanya admin yang bisa mengubah.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('portfolio', 'portfolio', true, 8388608,
-        array['image/webp', 'image/png', 'image/jpeg', 'image/avif', 'image/gif'])
+values ('portfolio', 'portfolio', true, 52428800,
+        array['image/webp', 'image/png', 'image/jpeg', 'image/avif', 'image/gif', 'video/mp4', 'video/webm'])
 on conflict (id) do nothing;
 
 create policy "admin reads portfolio files" on storage.objects

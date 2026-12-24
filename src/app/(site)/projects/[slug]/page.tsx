@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { Cover } from "@/components/Cover";
+import { Gallery } from "@/components/Gallery";
 import { getProjects } from "@/lib/data";
 
 type Props = PageProps<"/projects/[slug]">;
@@ -64,13 +64,7 @@ async function Detail({ params }: Pick<Props, "params">) {
         </div>
       </div>
 
-      {p.gallery.length > 0 && (
-        <div className="detail-gallery band">
-          {p.gallery.map((src, n) => (
-            <Image key={src} src={src} alt={`${p.title}, image ${n + 1}`} width={1600} height={1000} sizes="(max-width: 800px) 100vw, 90vw" />
-          ))}
-        </div>
-      )}
+      <Gallery title={p.title} items={p.gallery} />
 
       {next && (
         <Link className="detail-next" href={`/projects/${next.slug}`} prefetch>

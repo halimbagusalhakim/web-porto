@@ -8,8 +8,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="site">
       <Particles />
-      <SmoothScroll />
       <Suspense>
+        <SmoothScroll />
         <Nav />
       </Suspense>
       {children}

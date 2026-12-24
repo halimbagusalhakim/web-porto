@@ -10,6 +10,8 @@ export const profile: Profile = {
     "React", "Next.js", "TypeScript", "Node.js", "FastAPI", "Docker", "MQTT", "Arduino", "Ubuntu", "Git",
   ],
   email: "halimbagusalhakim4@gmail.com",
+  photo_url: null,
+  contact_text: "Want to talk about computer vision, data, or one of the projects above? Send me a message.",
   links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/halim-bagus-al-hakim-1169a9289" }],
   education: [
     {

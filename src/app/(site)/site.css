@@ -125,8 +125,24 @@ main, .hero, .contact { position: relative; z-index: 2; }
 .detail-text { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.65; color: var(--soft); max-width: 34em; display: grid; gap: 1.2em; }
 .detail-text p { white-space: pre-line; }
 .detail-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-.detail-gallery { display: grid; gap: 24px; padding-bottom: clamp(70px, 14vh, 160px); }
-.detail-gallery img { width: 100%; height: auto; border-radius: var(--r); }
+.gallery { padding-bottom: clamp(70px, 14vh, 160px); }
+.gallery-track { position: relative; display: flex; gap: 24px; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-track[data-free] { scroll-snap-type: none; }
+.gallery-track[data-many] { cursor: grab; }
+.gallery-track[data-grab] { cursor: grabbing; }
+.gallery-track li { position: relative; flex: none; scroll-snap-align: start; height: min(68svh, 50vw); max-width: calc(100vw - 2 * var(--gutter)); }
+.gallery-track img, .gallery-track video { display: block; width: auto; height: 100%; max-width: 100%; object-fit: cover; border-radius: var(--r); background: var(--surface); user-select: none; }
+.gallery-track video { aspect-ratio: auto 16 / 9; background: #10163a; }
+.gallery-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: var(--r); background: none; cursor: pointer; }
+.gallery-play svg { box-sizing: border-box; width: 84px; height: 84px; padding: 22px; border-radius: 50%; background: #ffffff; fill: var(--ink); transition: background 0.4s, fill 0.4s; }
+.gallery-play:hover svg { background: var(--accent); fill: #ffffff; }
+.gallery-bar { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.gallery-bar p { margin-right: auto; color: var(--mute); font-variant-numeric: tabular-nums; }
+.gallery-bar button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); cursor: pointer; transition: background 0.4s, color 0.4s, opacity 0.4s; }
+.gallery-bar button:hover:not(:disabled) { background: var(--ink); color: var(--bg); }
+.gallery-bar button:disabled { opacity: 0.35; cursor: default; }
+.gallery-bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .detail-next { display: block; background: var(--surface); border-radius: var(--r) var(--r) 0 0; padding: clamp(60px, 12vh, 130px) var(--gutter); }
 .detail-next span { color: var(--mute); }
 .detail-next strong { display: block; margin-top: 6px; font-size: clamp(44px, 6.4vw, 116px); line-height: 1.05; color: var(--ink); transition: color 0.7s, translate 0.9s var(--out); }
@@ -135,6 +151,10 @@ main, .hero, .contact { position: relative; z-index: 2; }
 /* Gambar project berubah bentuk saat pindah halaman */
 ::view-transition-group(.morph) { animation-duration: 900ms; animation-timing-function: cubic-bezier(0.76, 0, 0.18, 1); }
 ::view-transition-old(.morph), ::view-transition-new(.morph) { height: 100%; object-fit: cover; overflow: clip; border-radius: var(--r); }
+/* Gambar baru cepat menutup yang lama supaya isinya tidak terlihat dobel */
+::view-transition-old(.morph) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(.morph) { animation: morph-in 200ms ease-out both; mix-blend-mode: normal; }
+@keyframes morph-in { from { opacity: 0; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 600ms; }
 
 @media (max-width: 800px) {
@@ -154,6 +174,9 @@ main, .hero, .contact { position: relative; z-index: 2; }
   .card-text { padding: 20px 20px 22px; }
   .skills li { padding: 8px 18px; font-size: 16px; }
   .skills svg { width: 23px; height: 23px; }
+  .gallery-track { gap: 12px; }
+  .gallery-track li { height: 62vw; }
+  .gallery-play svg { width: 64px; height: 64px; padding: 17px; }
   .detail-cover { height: 78vw; margin-inline: calc(12px - var(--gutter)); }
 }
 @media (prefers-reduced-motion: reduce) {

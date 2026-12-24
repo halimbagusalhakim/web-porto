@@ -56,7 +56,7 @@
 .switch small { display: block; }
 .picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 12px; }
 .picker figure { margin: 0; position: relative; border-radius: 8px; overflow: hidden; background: var(--surface); aspect-ratio: 4 / 3; }
-.picker img { width: 100%; height: 100%; object-fit: cover; }
+.picker img, .picker video { width: 100%; height: 100%; object-fit: cover; }
 .picker figure button { position: absolute; right: 8px; bottom: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 520; font-size: 15px; cursor: pointer; }
 .drop { position: relative; place-content: center; text-align: center; min-height: 158px; padding: 18px; border: 2px dashed #1111144d; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
 .drop:hover, .drop[data-over] { background: var(--surface); border-color: var(--ink); }

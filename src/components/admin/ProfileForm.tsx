@@ -3,10 +3,12 @@
 import { useState, useTransition } from "react";
 import { saveProfile, type FormState } from "@/app/admin/actions";
 import type { Entry, Profile } from "@/lib/types";
+import { ImagePicker } from "./ImagePicker";
 
 export function ProfileForm({ profile }: { profile: Profile | null }) {
   const [state, setState] = useState<FormState>({});
   const [links, setLinks] = useState(() => (profile?.links ?? []).map((l, i) => ({ ...l, key: i })));
+  const [busy, setBusy] = useState(false);
   const [pending, start] = useTransition();
 
   return (
@@ -19,9 +21,11 @@ export function ProfileForm({ profile }: { profile: Profile | null }) {
       }}
     >
       <label>Nama<input id="name" name="name" maxLength={60} defaultValue={profile?.name} required /><small>Tampil besar di halaman depan</small></label>
+      <ImagePicker name="photo_url" label="Foto diri" hint="Paling pas PNG yang latarnya sudah dihapus. Kalau kosong, web pakai foto bawaan" initial={profile?.photo_url ? [profile.photo_url] : []} onBusy={setBusy} />
       <label>Kalimat pembuka<textarea id="headline" name="headline" rows={2} maxLength={140} defaultValue={profile?.headline} /></label>
       <label>About Me<textarea id="bio" name="bio" rows={6} defaultValue={profile?.bio} /></label>
       <label>Keahlian<input id="skills" name="skills" defaultValue={profile?.skills.join(", ")} /><small>Pisahkan dengan koma</small></label>
+      <label>Kalimat di Contact<textarea id="contact_text" name="contact_text" rows={2} maxLength={240} defaultValue={profile?.contact_text} /></label>
       <label>Email<input id="email" name="email" type="email" defaultValue={profile?.email} /></label>
       <EntryFields name="education" legend="Education" initial={profile?.education ?? []} labels={["Jurusan", "Sekolah atau kampus"]} />
       <EntryFields name="experience" legend="Experience" initial={profile?.experience ?? []} labels={["Posisi", "Tempat"]} />
@@ -39,7 +43,7 @@ export function ProfileForm({ profile }: { profile: Profile | null }) {
       <div className="savebar">
         {state.error && <p className="form-error" role="alert">{state.error}</p>}
         {state.ok && <p role="status">{state.ok}</p>}
-        <button className="btn" disabled={pending}>{pending ? "Menyimpan..." : "Simpan profil"}</button>
+        <button className="btn" disabled={pending || busy}>{pending ? "Menyimpan..." : "Simpan profil"}</button>
       </div>
     </form>
   );

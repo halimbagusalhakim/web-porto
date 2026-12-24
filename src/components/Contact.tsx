@@ -9,7 +9,7 @@ export function Contact({ profile }: { profile: Profile }) {
     <footer className="contact split band" id="kontak">
       <h2>Contact</h2>
       <div data-quiet>
-        <p className="contact-text">Want to talk about computer vision, data, or one of the projects above? Send me a message.</p>
+        {profile.contact_text && <p className="contact-text">{profile.contact_text}</p>}
         <dl className="contact-list">
           {profile.email && (
             <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
